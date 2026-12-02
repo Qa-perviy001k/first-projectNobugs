@@ -3,11 +3,9 @@ package me.nobugs.lesson.homeWork7.tasksException.task2;
 public class main {
     public static void main(String[] args) {
         divide(10,0);
-
     }
 
-    static void divide(int a, int b) {
-
+    public static void divide(int a, int b) {
         try {
             System.out.println(a / b);
         } catch (ArithmeticException e) {

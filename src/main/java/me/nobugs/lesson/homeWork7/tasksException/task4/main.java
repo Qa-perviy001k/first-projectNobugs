@@ -4,7 +4,6 @@ public class main {
     public static void main(String[] args) {
         checkEmail("test@mail.ru");
         checkEmail("testmail.ru");
-
     }
 
 
