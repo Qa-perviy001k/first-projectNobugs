@@ -13,7 +13,7 @@ public class Pair<K, V> {
         return first;
     }
 
-    public V getSecond(int i) {
+    public V getSecond() {
         return second;
     }
 
