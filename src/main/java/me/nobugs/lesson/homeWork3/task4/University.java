@@ -1,24 +1,24 @@
 package me.nobugs.lesson.homeWork3.task4;
 
 public class University {
-    static String universityName;
-    String studentName;
+    static String universityName = "Harvard";
     final int studentID;
+    String studentName;
 
-    public University(String someStudentName, int someStudentID){
-        this.studentName = someStudentName;
+    University(int someStudentID, String someStudentName) {
         this.studentID = someStudentID;
+        this.studentName = someStudentName;
     }
 
-    public static void changeUniversityName (String newName){
-       universityName = newName;
+    static void changeUniversityName(String newName) {
+        universityName = newName;
     }
 
-    public  String getStudentName(){
-       return this.studentName;
+    String getStudentName() {
+        return this.studentName;
     }
 
-    public void printStudentInfo(){
-        System.out.println("Имя студента: " + this.studentName + "\nID студента: " + this.studentID + "\nУниверситет: " + universityName);
+    void printInfo() {
+        System.out.println("ID студента: " + this.studentID + "\nИмя студента: " + this.studentName + "\nНазвание университета: " + universityName);
     }
 }

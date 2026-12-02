@@ -1,24 +1,24 @@
 package me.nobugs.lesson.homeWork3.task1;
 
 public class Company {
-    static String companyName = "Авито";
+    static String companyName = "Apple";
     final int employeeID;
     String employeeName;
 
-    public Company(String someEmployeeName, int someEmployeeID) {
-        this.employeeName = someEmployeeName;
+    Company(int someEmployeeID, String someEmployeeName) {
         this.employeeID = someEmployeeID;
+        this.employeeName = someEmployeeName;
     }
 
-    public String getEmployeeName(){
+    String getEmployeeName() {
         return this.employeeName;
     }
 
-    public void setEmployeeName(String newEmployeeName){
-        employeeName = newEmployeeName;
+    void setEmployeeName(String someEmployeeName) {
+        this.employeeName = someEmployeeName;
     }
 
-    public static void printCompanyName(){
+    static void printCompanyName() {
         System.out.println("Название компании: " + companyName);
     }
 

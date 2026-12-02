@@ -6,20 +6,19 @@ public class SecondTask {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Введите число для суммирования: ");
+        System.out.print("Введите число: ");
         int n = scanner.nextInt();
 
-        int result = sumOfNumbers(n);
-        System.out.println("Сумма чисел от 1 до " + n + " = " + result);
-
+        int result = sumOfNumber(n);
+        System.out.print("Сумма чисел от 1 до " + n + " = " + result);
 
         scanner.close();
 
     }
 
-    public static int sumOfNumbers(int n) {
+    public static int sumOfNumber(int n) {
         int sum = 0;
-        for (int i = 1; i <= n; i++) {
+        for (int i = 1; i <= n; i ++) {
             sum += i;
         }
         return sum;

@@ -4,27 +4,25 @@ import java.util.Scanner;
 
 public class FirstTask {
     public static void main(String[] args) {
-
-        requestForPositiveNumber();
+        positiveNumber();
 
     }
 
-    public static void requestForPositiveNumber() {;
+    public static void positiveNumber() {
         Scanner scanner = new Scanner(System.in);
         int number;
         do {
-            System.out.print("Введите число: ");;
+            System.out.print("Введите число: ");
 
             while (!scanner.hasNextInt()) {
-                System.out.println("Это не число! Попробуйте еще раз.");
-                scanner.next();
+                System.out.print("Это не число! Попробуйте еще раз: ");
+                scanner.nextLine();
             }
             number = scanner.nextInt();
+        }while (number <= 0);
 
-        } while (number <= 0);
-
-        System.out.println("Ваше число положительное: " + number);
+        System.out.print("Ваше число положительное: " + number);
         scanner.close();
-    }
 
+    }
 }

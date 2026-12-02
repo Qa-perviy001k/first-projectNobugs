@@ -1,32 +1,31 @@
 package me.nobugs.lesson.homeWork2.task10.tenthTaskLaptop;
 
 public class Laptop {
-    private String brand;
-    private double price;
+    String brand;
+    double price;
 
-    public Laptop(String someBrand,double somePrice){
+    Laptop(String someBrand, double somePrice) {
         this.brand = someBrand;
         this.price = somePrice;
     }
 
-    public String getBrand(){
+    String getBrand() {
         return this.brand;
     }
 
-    public double getPrice(){
+    double getPrice() {
         return this.price;
     }
 
-    public void setBrand(String newBrand){
+    void setBrand(String newBrand) {
         this.brand = newBrand;
     }
 
-    public void setPrice(double newPrice){
+    void setPrice(double newPrice) {
         this.price = newPrice;
     }
 
-    public void printInfo(){
-        System.out.println("Бренд ноутбука: " + this.brand + "\nCтоимость: " + this.price + ".руб");
+    void printIfo() {
+        System.out.println("Ноутбук: " + this.brand + "\nЦена: " + this.price);
     }
-
 }

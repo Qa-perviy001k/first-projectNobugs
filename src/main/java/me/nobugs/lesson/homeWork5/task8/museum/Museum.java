@@ -4,21 +4,28 @@ public class Museum {
     private Exhibit exhibit;
 
     public void addExhibit(Exhibit exhibit) {
-        System.out.println("\nЭкспонат: " + exhibit + " успешно добавлен");
-        this.exhibit = exhibit;
+        if (this.exhibit != null) {
+            System.out.println("Ошибка: сначала удалите действующий экспонат!");
+        } else {
+            this.exhibit = exhibit;
+            System.out.println(STR."Лог: экспонат успешно добавлен! \{this.exhibit}");
+        }
     }
 
     public void removeExhibit() {
-        System.out.println("\nЭкспонат: " + exhibit + " успешно удален");
-        this.exhibit = null;
+        if (this.exhibit == null) {
+            System.out.println("Ошибка: экспонат уже удален!");
+        } else {
+            System.out.println(STR."Лог: экспонат успешно удален: \{exhibit}");
+            this.exhibit = null;
+        }
     }
 
-    public void checkExhibit() {
-        if (exhibit == null) {
-            System.out.println("Экспонат не добавлен!");
-        } else {
-            this.exhibit.describe();
-            this.exhibit.preserve();
-        }
+    public void checkHumidity(HumidityControlled manuscript) {
+        manuscript.Humidity();
+    }
+
+    public void commandRestoration(Restorable sculpture) {
+        sculpture.commandRestorable();
     }
 }

@@ -6,28 +6,24 @@ public class SixthTask {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Введите результат теста: ");
-        int score = scanner.nextInt();
-
-        testScoreResult(score);
+        System.out.print("Введите оценку: ");
+        int points = scanner.nextInt();
+        gradePoints(points);
 
         scanner.close();
 
     }
-
-    public static void testScoreResult(int score) {
-        if (score < 0) {
-            System.out.println("Баллы не могу быть отрицательными, или меньше 0.");
-        } else if (score < 60) {
-            System.out.println("Неудовлетворительно.");
-        } else if (score <= 74) {
-            System.out.println("Удовлетворительно");
-        } else if (score <= 89) {
-            System.out.println("Хорошо");
-        } else if (score <= 100) {
-            System.out.println("Отлично");
+    public static void gradePoints(int points) {
+        if (points <= 0) {
+            System.out.println("Оценка не может быть 0, или отрицательной.");
+        } else if (points >= 90) {
+            System.out.print("Отлично.");
+        } else if (points >= 75) {
+            System.out.print("Хорошо.");
+        } else if (points >= 60) {
+            System.out.print("Удовлетворительно.");
         } else {
-            System.out.println("Оценки выше 100 баллов несуществует.");
+            System.out.print("Неудовлетворительно.");
         }
     }
 }

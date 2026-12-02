@@ -1,34 +1,36 @@
 package me.nobugs.lesson.homeWork2.task3.thirdTaskBook;
 
 public class Book {
+    String title;
+    String author;
 
-    private String author;
-    private String title;
-
-    public Book(String someAuthor, String someTitle){
-        this.author = someAuthor;
+    Book(String someTitle,String someAuthor) {
         this.title = someTitle;
+        this.author = someAuthor;
+
     }
 
-    public String getAuthor(){
-        return this.author;
-    }
-
-    public String getTitle(){
+    String getTitle() {
         return this.title;
     }
 
-    public void setAuthor(String newAuthor){
-        this.author = newAuthor;
+    String getAuthor() {
+        return this.author;
     }
 
-    public void setTitle(String newTitle){
+    void setTitle(String newTitle) {
         this.title = newTitle;
     }
 
-    public void printInfo(){
-        System.out.println("Автор книги: " + this.author + ", название книги: " + this.title);
+    void setAuthor(String newAuthor) {
+        this.author = newAuthor;
+    }
 
+    void printIfo() {
+        System.out.println("Автор книги: " + this.author + "\nНазвание книги: " + this.title);
     }
 
 }
+
+
+

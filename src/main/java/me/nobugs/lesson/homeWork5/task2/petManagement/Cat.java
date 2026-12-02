@@ -1,20 +1,13 @@
 package me.nobugs.lesson.homeWork5.task2.petManagement;
 
-public class Cat extends HousePet {
-
+public class Cat extends Pet implements Playable {
     @Override
-    public void eat(){
-        System.out.println("Питомец выполняет прием пищи: Ест влажный корм");
+    void eat() {
+        System.out.println("Лог: кошка ест влажный корм!");
     }
 
     @Override
-    public void act(){
-        System.out.println("Питомец выполняет действие: Играет");
+    public void play() {
+        System.out.println("Лог: кошка играет!");
     }
-
-    @Override
-    public String toString() {
-        return getClass().getSimpleName();
-    }
-
 }

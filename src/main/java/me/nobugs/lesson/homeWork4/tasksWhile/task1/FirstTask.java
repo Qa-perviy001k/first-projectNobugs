@@ -6,23 +6,24 @@ public class FirstTask {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Введите число для вычесление факториала: ");
-        int number = scanner.nextInt();
+        System.out.print("Введите число: ");
+        int n = scanner.nextInt();
 
-        long result = factorial(number);
-
+        int result = checkFactorial(n);
         System.out.println("Результат: " + result);
+
 
         scanner.close();
 
     }
-    public static long factorial(int number){
-        long result = 1;
-        int i = 1;
-        if (number < 0){
-            System.out.println("Не может быть отрицательным!");
+
+    public static int checkFactorial(int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("Не может быть отрицательным.");
         }
-        while (i <= number){
+        int result = 1;
+        int i = 1;
+        while (i <= n) {
             result *= i;
             i ++;
         }

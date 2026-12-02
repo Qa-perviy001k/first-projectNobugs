@@ -6,30 +6,27 @@ public class SecondTask {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Введите первое число: ");
+        System.out.print("Введите первое число: ");
         int num1 = scanner.nextInt();
 
-
-        System.out.println("Введите второе число: ");
+        System.out.print("Введите второе число: ");
         int num2 = scanner.nextInt();
 
-        checkLarger(num1, num2);
+        checkLarger(num1,num2);
 
         scanner.close();
     }
 
-        public static void checkLarger(int num1, int num2){
-            if (num1 < 0 || num2 < 0) {
-                System.out.println("Числа не могут быть отрицательными!");
-            }
+    public static void checkLarger(int num1, int num2) {
+        if (num1 < 0 || num2 < 0) {
+            System.out.println("Числа не могут быть отрицательными!");
+        } else if (num1 > num2) {
+            System.out.println("Наибольшее число: " + num1);
+        } else if (num2 > num1) {
+            System.out.println("Наибольшее число: " + num2);
+        } else {
+            System.out.println("Числа равны!" + num1);
 
-            if (num1 > num2) {
-                System.out.println("Наибольшее число: " + num1);
-            } else if (num2 > num1) {
-                System.out.println("Наибольшее число: " + num2);
-            } else {
-                System.out.println("Числа равны: " + num1);
         }
-
     }
 }

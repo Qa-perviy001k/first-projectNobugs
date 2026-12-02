@@ -9,19 +9,21 @@ public class FirstTask {
         System.out.print("Введите число: ");
         int number = scanner.nextInt();
 
-        checkNumber(number);
+        signOfNumber(number);
 
         scanner.close();
 
+
     }
 
-    public static void checkNumber(int number) {
+
+    public static void signOfNumber(int number) {
         if (number > 0) {
-            System.out.println("Число положительное.");
-        } else if (number < 0) {
-            System.out.println("Число отрицательное.");
+            System.out.println("Число положительное!");
+        } else if (number < 0){
+            System.out.println("Число отрицательное!");
         } else {
-            System.out.println("Число равно нулю.");
+            System.out.println("Число равно нулю!");
         }
     }
 }

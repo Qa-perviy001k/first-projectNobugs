@@ -1,52 +1,29 @@
 package me.nobugs.lesson.practice_1;
 
-public class Main {
-    // поля
-    static int a = 12;
+public class Main { // обьявление класса - модификатор доступа ключевое слово класс имя класса в паскаль кейсе
+    public static void main(String[] args) { // создание сигнатуры метода main, состоит из модификатора доступа,
+        // модификатор статик мейн принадлежит классу а не обьекту, воид ничего не возвращает,
+        // название метода мейн так же в скобках параметры массив строк с названием args, после пишется тело метода.
 
+        // в теле обьявление переменной - обьявление типа и имени.
+        int count; // обьявили переменную
+        // далее инициализация = первое присваивание значения
+        count = 0;
 
-    // метод
-    // зеленая стрелочка - программа запускаема
-    // метод main - точка входа в программу
+        // обьявили переменную и инициализировали ее нулем
+        int count2 = 0;
 
-    public static void main(String[] args) {
+        // присвоим новое значение переменной или обновим значение переменной
+        count2 = 2;
 
-        int sum1 = sum(1, 2);
-        System.out.println("Результат сложения : " + sum1);
-
-        int mult = multiply(10,20);
-        System.out.println("Результат умножения : " + mult);
-
-        int substruct1 = substruct(30, 20);
-        System.out.println("Результат вычитания : " + substruct1);
-
-        double div1 = devide(10, 20);
-        System.out.println("Результат деления : " + div1);
+        System.out.println(square(4)); // вызов метода с конкретным значением параметра = аргументом.
     }
 
-
-    public static int sum(int x, int y) {
-        // тело метода
-        return x + y; // возвращаемое значение из метода
-
-    }
-
-    public static int multiply(int g, int s) {  // аргементы метода
-
-        // тело метода
-        int mult = g * s;
-        return mult;
-
-
-    }
-
-    public static int substruct(int v, int z) {
-        return v - z;
-    }
-
-    public static double devide(int m, int s) {
-        return (double) m / s;
-    }
-
-
+    public static int square (int x) {
+    return x * x; // я возвращаю значение с помощью ключевого слова return и получаю результат.
+    } // модификатор доступа public доступен всем ,
+    // статик метод принадлежит классу а не обьекту, тип данных инт,
+    // название scuare в параметрах тип данных инт с названием х
 }
+
+

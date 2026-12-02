@@ -1,34 +1,29 @@
 package me.nobugs.lesson.homeWork2.task7.seventhTaskCircle;
 
 public class Circle {
+    double radius;
 
-    private double radius;
-
-    public Circle(double someRadius){
+    Circle(double someRadius) {
         this.radius = someRadius;
     }
 
-    public double getRadius(){
+    double getRadius() {
         return this.radius;
     }
 
-    public void setRadius (double newRadius){
-        if(newRadius < 0){
-            System.out.println("Не может быть отрицательным!");
-        }
+    void setRadius(double newRadius) {
         this.radius = newRadius;
     }
 
-    public void printInfo(){
-        System.out.println("Радиус: " + this.radius);
+    public double calculateArea() {
+        return Math.PI * this.radius * this.radius;
     }
 
-    public double calculateArea(){
-        return (Math.PI * this.radius * this.radius);
+    public double calculateCircumference() {
+        return 2 * Math.PI * this.radius;
     }
 
-    public double calculateCircumference(){
-        return (2 * Math.PI * this.radius);
+    void printInfo() {
+        System.out.println("Площадь: " + calculateArea() + "\nДлина окружности: " + calculateCircumference());
     }
-
 }

@@ -1,23 +1,19 @@
 package me.nobugs.lesson.homeWork5.task3.restaurantManagement;
 
 public class HotDish extends Dish {
-    private int temperature;
+    private double temperature;
 
     public HotDish(int temperature) {
         this.temperature = temperature;
     }
 
-    public int getTemperature() {
+    public double getTemperature() {
         return temperature;
     }
 
-    @Override
-    public void showCharacteristics() {
-        System.out.println("Температура горячего блюда: " + this.temperature);
-    }
 
     @Override
-    public String toString() {
-        return getClass().getSimpleName();
+    void ShowCharacteristics() {
+        System.out.println("Температура горячего блюда: " + this.temperature);
     }
 }

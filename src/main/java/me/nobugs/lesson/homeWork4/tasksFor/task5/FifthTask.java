@@ -4,14 +4,12 @@ import java.util.Scanner;
 
 public class FifthTask {
     public static void main(String[] args) {
-        outputNumber();
-
+        checkNumberOneTen();
     }
 
-
-    public static void outputNumber() {
+    public static void checkNumberOneTen() {
         for (int i = 1; i <= 10; i++) {
-            System.out.println("Вывод чисел: " + i);
+            System.out.println(i);
         }
     }
 }

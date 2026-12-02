@@ -3,25 +3,26 @@ package me.nobugs.lesson.homeWork3.task5;
 public class GameSettings {
     static int maxPlayers;
     final String gameName;
-    int currentPlayers = 0;
+    int currentPlayers;
 
-    public GameSettings(String someGameName) {
+    GameSettings(String someGameName, int someCurrentPlayers) {
         this.gameName = someGameName;
+        this.currentPlayers = someCurrentPlayers;
     }
 
-    public static void setMaxPlayers(int maxPlayers) {
-        GameSettings.maxPlayers = maxPlayers;
+    static void setMaxPlayers(int newMaxPlayers) {
+        maxPlayers = newMaxPlayers;
     }
 
-    public void addPlayer() {
+    void addPlayer() {
         if (currentPlayers < maxPlayers) {
             currentPlayers++;
-        } else {
-            System.out.println("ревышен лимит, maxPlayers!");
         }
     }
 
-    public void printGameStatus () {
-            System.out.println("Название игры: " + this.gameName + "\nТекущее количество игроков: " + this.currentPlayers + "\nМаксимальное количество игроков: " + GameSettings.maxPlayers);
+        void printGamesStatus() {
+            System.out.println("Название игры: " + this.gameName + "\nТекущее количество игроков: " + this.currentPlayers + "\nМаксимальное количество игроков: " + maxPlayers);
+
         }
     }
+

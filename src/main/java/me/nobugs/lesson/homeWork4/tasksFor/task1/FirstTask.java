@@ -4,16 +4,16 @@ import java.util.Scanner;
 
 public class FirstTask {
     public static void main(String[] args) {
-
-        outputNumbers();
+        numberCheckOneFiveScore();
 
     }
 
-    public static void outputNumbers() {
+    public static void numberCheckOneFiveScore() {
         for (int i = 1; i < 100; i++) {
             if (i % 3 == 0) {
                 System.out.println(i);
             }
         }
+
     }
 }

@@ -7,23 +7,25 @@ public class SecondTask {
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Введите число: ");
-        int number = scanner.nextInt();
+        int n = scanner.nextInt();
 
-        printAllEvenNumbers(number);
+        outputOfEvenNumbers(n);
 
         scanner.close();
+
     }
 
-    public static void printAllEvenNumbers(int number) {
+    public static void outputOfEvenNumbers(int n) {
+        if (n < 0) {
+            System.out.print("Число не может быть отрицательным.");
+        }
         int i = 1;
-        if (number < 0) {
-            System.out.println("Не может быть меньше 0!");
-        }
-            while (i <= number) {
-             if (i % 2 == 0) {
-                    System.out.println(i);
-                }
-                i++;
+        while (i <= n) {
+            if (i % 2 == 0) {
+                System.out.println("Четные числа: " + i);
             }
+            i++;
         }
+
     }
+}

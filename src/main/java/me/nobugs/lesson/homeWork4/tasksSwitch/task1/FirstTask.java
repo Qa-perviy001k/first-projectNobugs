@@ -6,42 +6,42 @@ public class FirstTask {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Введите номер дня недели: ");
+        System.out.print("Введите день недели: ");
         int day = scanner.nextInt();
+        dayOfWeek(day);
 
         System.out.println(dayOfWeek(day));
-
-        scanner.close();
-
     }
-
     public static String dayOfWeek(int day) {
         String dayOfWeek = "";
         switch (day) {
             case 1:
-                dayOfWeek = "Понедельник";
+                dayOfWeek = "Понедельник.";
                 break;
             case 2:
-                dayOfWeek = "Вторник";
+                dayOfWeek = "Вторник.";
                 break;
             case 3:
-                dayOfWeek = "Среда";
+                dayOfWeek = "Среда.";
                 break;
             case 4:
-                dayOfWeek = "Четверг";
+                dayOfWeek = "Четверг.";
                 break;
             case 5:
-                dayOfWeek = "Пятница";
+                dayOfWeek = "Пятница.";
                 break;
             case 6:
-                dayOfWeek = "Суббота";
+                dayOfWeek = "Суббота.";
                 break;
             case 7:
-                dayOfWeek = "Воскресенье";
+                dayOfWeek = "Воскресенье.";
                 break;
-                default:
-                    dayOfWeek = "Несуществующий день недели";
+            default:
+                dayOfWeek = "Несуществующий день недели.";
+                break;
         }
         return dayOfWeek;
     }
 }
+
+

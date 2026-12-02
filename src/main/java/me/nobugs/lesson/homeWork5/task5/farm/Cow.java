@@ -1,19 +1,13 @@
 package me.nobugs.lesson.homeWork5.task5.farm;
 
-public class Cow extends Animal{
+public class Cow extends Animal implements Milkable {
     @Override
-    public void act() {
-        System.out.println("Поведение животного: Дает молоко");
+    void makeEat() {
+        System.out.println("Лог: ест сено!");
     }
 
     @Override
-    public void care() {
-        System.out.println("Уход за животным: Нуждается в выпасе");
+    public void extractMilk() {
+        System.out.println("Лог: дает молоко!");
     }
-
-    @Override
-    public String toString() {
-        return getClass().getSimpleName();
-    }
-
 }

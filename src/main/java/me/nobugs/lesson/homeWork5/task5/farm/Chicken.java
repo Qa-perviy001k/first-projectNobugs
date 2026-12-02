@@ -1,18 +1,13 @@
 package me.nobugs.lesson.homeWork5.task5.farm;
 
-public class Chicken extends Animal{
+public class Chicken extends Animal implements EggLaying {
     @Override
-    public void act() {
-        System.out.println("Поведение животного: Несет яйца");
+    void makeEat() {
+        System.out.println("Лог: клюет зерно!");
     }
 
     @Override
-    public void care() {
-        System.out.println("Уход за животным: Требует зерно");
-    }
-
-    @Override
-    public String toString() {
-        return getClass().getSimpleName();
+    public void laysEggs() {
+        System.out.println("Лог: несет яйца!");
     }
 }

@@ -1,0 +1,7 @@
+package me.nobugs.lesson.homeWork7.tasksException.task3;
+
+public class InvalidAgeException extends Exception {
+    public InvalidAgeException (String message) {
+        super(message);
+    }
+}

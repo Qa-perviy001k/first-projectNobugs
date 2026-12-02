@@ -6,18 +6,17 @@ public class FourthTask {
     public static void main(String[] args) {
         overProgramme();
 
-
     }
     public static void overProgramme() {
         String exit;
         Scanner scanner = new Scanner(System.in);
         do {
-            System.out.print("Введите команду, для завершения програмы: ");
+            System.out.print("Введите команду, для завершения программы: ");
             exit = scanner.nextLine();
-        }
-        while (!exit.equals("exit"));
+        } while (!exit.equals("exit"));
         System.out.println("Программа завершена!");
         scanner.close();
+
     }
 
 

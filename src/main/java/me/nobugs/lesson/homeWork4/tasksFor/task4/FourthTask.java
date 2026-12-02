@@ -6,7 +6,7 @@ public class FourthTask {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Введите число, простое, или нет?: ");
+        System.out.print("Введите число: ");
         int number = scanner.nextInt();
 
         System.out.println("Результат: " + checkNumberIsPrime(number));

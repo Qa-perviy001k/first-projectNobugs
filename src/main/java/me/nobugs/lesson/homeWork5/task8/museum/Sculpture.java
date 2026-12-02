@@ -1,19 +1,13 @@
 package me.nobugs.lesson.homeWork5.task8.museum;
 
-public class Sculpture extends Exhibit{
+public class Sculpture extends Exhibit implements Restorable {
     @Override
-    public void describe() {
-        System.out.println("Описание: Скульптурный объект");
-
+    void showCharacteristic() {
+        System.out.println("Лог: скульптура нуждается в реставрации");
     }
 
     @Override
-    public void preserve() {
-        System.out.println("Обстановка: Нуждается в реставрации");
-    }
-
-    @Override
-    public String toString(){
-        return getClass().getSimpleName();
+    public void commandRestorable() {
+        System.out.println("Лог: делаем реставрацию скульптуры");
     }
 }

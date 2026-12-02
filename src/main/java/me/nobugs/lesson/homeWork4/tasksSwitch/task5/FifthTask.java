@@ -9,43 +9,41 @@ public class FifthTask {
         System.out.print("Введите первое число: ");
         double num1 = scanner.nextDouble();
 
-        System.out.println("Введите действие (оператор +, -, *, /): ");
+        System.out.print("Введите действие: (оператор +, -, *, /) ");
         String action = scanner.next();
 
-        System.out.println("Введите второе число: ");
+        System.out.print("Введите второе число: ");
         double num2 = scanner.nextDouble();
 
-        calculator(num1, num2, action);
-
-
-        scanner.close();
+        calculate(num1, num2, action);
 
     }
 
-    public static void calculator(double num1,double num2,String action) {
+    public static void calculate(double num1, double num2, String action) {
         double result;
         switch (action) {
             case "+":
                 result = num1 + num2;
-                System.out.println("Результат: " + result);
+                System.out.print("Результат: " + result);
                 break;
             case "-":
                 result = num1 - num2;
-                System.out.println("Результат: " + result);
+                System.out.print("Результат: " + result);
                 break;
             case "*":
                 result = num1 * num2;
-                System.out.println("Результат: " + result);
+                System.out.print("Результат: " + result);
                 break;
             case "/":
-                if(num2 == 0) {
-                    System.out.println("Деление на 0 запрещено!");
+                if (num2 == 0) {
+                    System.out.print("Деление на 0 запрещено!");
                 }
                 result = num1 / num2;
-                System.out.println("Результат: " + result);
+                System.out.print("Результат: " + result);
                 break;
             default:
-                System.out.println("Такого значения нет!");
+                System.out.print("Такой операции нет.");
+
         }
     }
 }

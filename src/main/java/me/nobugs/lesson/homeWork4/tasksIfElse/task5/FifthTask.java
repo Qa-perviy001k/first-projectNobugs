@@ -6,23 +6,23 @@ public class FifthTask {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Введите возраст: ");
+        System.out.print("Введите возраст, для отображения скидки: ");
         int age = scanner.nextInt();
-
-        ageDiscount(age);
+        checkDiscount(age);
 
         scanner.close();
-    }
 
-    public static void ageDiscount(int age){
-        if(age <= 0){
-            System.out.println("Возраст не может быть меньше, равен 0, или отрицательным.");
-        } else if (age < 18){
-            System.out.println("Ваша скидка '25%'.");
-        } else if (age >= 65){
-            System.out.println("Ваша скидка '30%'.");
+
+    }
+    public static void checkDiscount(int age) {
+        if (age <= 0) {
+            System.out.print("Возраст меньше 0, равен, или отрицательный.");
+        } else if (age <= 18) {
+            System.out.print("Ваша скидка: 25%");
+        } else if (age >= 65) {
+            System.out.print("Ваша скидка: 30%");
         } else {
-            System.out.println("Скидка не предоставляется, вернитесь позже.");
+            System.out.print("Вам скидка не положена.");
         }
     }
 }

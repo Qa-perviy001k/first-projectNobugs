@@ -1,37 +1,32 @@
 package me.nobugs.lesson.homeWork2.task6.sixthTaskStudentGroup;
 
 public class StudentGroup {
+    String groupName;
+    int studentCount;
 
-   private String groupName;
-   private int studentCount;
-
-    public StudentGroup(String someGroupName, int someStudentCount) {
+    StudentGroup(String someGroupName, int someStudentCount) {
         this.groupName = someGroupName;
         this.studentCount = someStudentCount;
     }
 
-    public String getGroupName() {
+    String getGroupName() {
         return this.groupName;
     }
 
-    public int getStudentCount() {
+    int getStudentCount() {
         return this.studentCount;
     }
 
-    public void setGroupName(String newGroupName) {
+    void setGroupName(String newGroupName) {
         this.groupName = newGroupName;
     }
 
-    public void setStudentCount(int newStudentCount) {
-        if (newStudentCount < 0){
-            System.out.println("Значение не может быть отрицательным!");;
-        }
+    void setStudentCount(int newStudentCount) {
         this.studentCount = newStudentCount;
     }
 
-    public void printInfo() {
-        System.out.println("Номер группы: " + this.groupName + "\nКоличество студентов в группе: " + this.studentCount);
-
+    void printIfo() {
+        System.out.println("Название группы: " + this.groupName + "\nКоличество студентов: " + this.studentCount);
     }
 
 }

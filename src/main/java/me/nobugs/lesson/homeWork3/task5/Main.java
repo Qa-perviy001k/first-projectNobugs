@@ -2,20 +2,13 @@ package me.nobugs.lesson.homeWork3.task5;
 
 public class Main {
     public static void main(String[] args) {
-        GameSettings gameOne = new GameSettings("Шахматы");
-        GameSettings.setMaxPlayers(2);
-        gameOne.addPlayer();
-        gameOne.addPlayer();
-        gameOne.printGameStatus();
+        GameSettings game1 = new GameSettings("Шахматы",2);
+        GameSettings game2 = new GameSettings("Дурак",5);
 
-        GameSettings gameTwo = new GameSettings("Карты");
-        GameSettings.setMaxPlayers(6);
-        gameTwo.addPlayer();
-        gameTwo.addPlayer();
-        gameTwo.addPlayer();
-        gameTwo.addPlayer();
-        gameTwo.addPlayer();
-        gameTwo.addPlayer();
-        gameTwo.printGameStatus();
+        GameSettings.setMaxPlayers(15);
+        game2.printGamesStatus();
+        game2.addPlayer();
+        game2.printGamesStatus();
+
     }
 }

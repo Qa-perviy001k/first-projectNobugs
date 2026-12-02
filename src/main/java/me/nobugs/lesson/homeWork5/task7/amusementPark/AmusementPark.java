@@ -4,21 +4,28 @@ public class AmusementPark {
     private Attraction attraction;
 
     public void addAttraction(Attraction attraction) {
-        System.out.println("\nАттракцион: " + attraction + " успешно добавлен");
-        this.attraction = attraction;
+        if (this.attraction != null) {
+            System.out.println("Ошибка: удалите действующий аттракцион!");
+        } else {
+            this.attraction = attraction;
+            System.out.println("Лог: аттракцион успешно добавлен " + this.attraction);
+        }
     }
 
-    public void removeAttraction() {
-        System.out.println("\nАттракцион: " + attraction + " успешно удален");
-        this.attraction = null;
+    public void dellAttraction() {
+        if (this.attraction == null) {
+            System.out.println("Ошибка: у вас и так нет аттракциона!");
+        } else {
+            System.out.println("Лог: аттракцион удален! " + attraction);
+            this.attraction = null;
+        }
     }
 
-    public void showAttraction() {
-        if (attraction == null) {
-            System.out.println("Аттракцион не добавлен!");
+    public void giveCommandService() {
+        if (this.attraction == null) {
+            System.out.println("Ошибка: аттракцион не добавлен!");
         } else {
             this.attraction.service();
-            this.attraction.emotions();
         }
     }
 }

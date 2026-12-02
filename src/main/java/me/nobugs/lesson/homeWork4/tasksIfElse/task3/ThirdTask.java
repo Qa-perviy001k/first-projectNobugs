@@ -12,22 +12,22 @@ public class ThirdTask {
         ratingOutput(grade);
 
         scanner.close();
-    }
+        }
 
-    public static void ratingOutput(int grade) {
+        public static void ratingOutput(int grade) {
         if (grade <= 0) {
-        System.out.println("Оценка не может быть 0, или принимать отрицательное значение.");
+            System.out.print("Оценка не может быть 0, или принимать отрицательное значение.");
         } else if (grade == 1 || grade == 2) {
-            System.out.println("Неудовлетворительно.");
+            System.out.print("Неудовлетворительно.");
         } else if (grade == 3) {
-            System.out.println("Удовлетворительно.");
+            System.out.print("Удовлетворительно.");
         } else if (grade == 4) {
-            System.out.println("Хорошо.");
+            System.out.print("Хорошо.");
         } else if (grade == 5) {
-            System.out.println("Отлично.");
-        }else{
-            System.out.println("Таких оценок не существует.");
+            System.out.print("Отлично.");
+        } else {
+            System.out.print("Такой оценки нет.");
+        }
         }
     }
-}
 

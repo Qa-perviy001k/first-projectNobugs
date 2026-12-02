@@ -6,39 +6,36 @@ public class Library {
     int year;
     public String category;
 
-    public Library(){
-
-    }
-
-    public String getBookTitle(){
+    public String getBookTitle() {
         return this.bookTitle;
     }
 
-    public String getAuthor(){
+    public String getAuthor() {
         return this.author;
     }
 
-    public int getYear(){
+    public int getYear() {
         return this.year;
     }
 
-    public String getCategory(){
+    public String getCategory() {
         return this.category;
     }
 
-    public void setBookTitle(String newBookTitle){
+    public void setBookTitle(String newBookTitle) {
         this.bookTitle = newBookTitle;
     }
 
-    public void setAuthor(String newAuthor){
+    public void setAuthor(String newAuthor) {
         this.author = newAuthor;
     }
 
-    public void setYear(int newYear){
+    public void setYear(int newYear) {
         this.year = newYear;
     }
 
-    public void setCategory(String newCategory){
+    public void setCategory(String newCategory) {
         this.category = newCategory;
     }
+
 }

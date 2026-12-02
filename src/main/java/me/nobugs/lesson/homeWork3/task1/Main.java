@@ -2,11 +2,11 @@ package me.nobugs.lesson.homeWork3.task1;
 
 public class Main {
     public static void main(String[] args) {
-        Company viktor = new Company("Виктор",1025);
-        Company ivan = new Company("Иван",2025);
+        Company c = new Company(20,"Виктор");
+        Company c1 = new Company(20,"Григорий");
 
         Company.printCompanyName();
-        Company.companyName = "Apple";
+        Company.companyName = "Мвидео";
         Company.printCompanyName();
     }
 

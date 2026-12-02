@@ -13,12 +13,13 @@ public class ThirdTask {
 
         scanner.close();
     }
-    public  static void countdown(int number){
-        while (number > 0){
+
+    public static void countdown (int number) {
+        while (number >= 1) {
             System.out.println("Результат: " + number);
-            number--;
+            number --;
         }
     }
-
 }
+
 

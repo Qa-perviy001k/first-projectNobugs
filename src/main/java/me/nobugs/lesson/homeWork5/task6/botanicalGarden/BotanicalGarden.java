@@ -4,20 +4,28 @@ public class BotanicalGarden {
     private Plant plant;
 
     public void addPlant(Plant plant) {
-        System.out.println("\nРастение: " + plant + " успешно добавлено");
-        this.plant = plant;
+        if (this.plant != null) {
+            System.out.println("Ошибка: удалите действующее растение! ");
+        } else {
+            this.plant = plant;
+            System.out.println("Лог: растение добавлено! " + this.plant);
+        }
     }
 
     public void removePlant() {
-        System.out.println("\nРастение: " + plant + " успешно удалено");
-        this.plant = null;
+        if (this.plant == null) {
+            System.out.println("Ошибка: у вас и так нет растения! ");
+        } else {
+            System.out.println("Лог: растение успешно удалено! " + plant);
+            this.plant = null;
+        }
     }
 
-    public void care() {
+    public void giveCommandCare() {
         if (plant == null) {
-            System.out.println("Растение не добавлено!");
+            System.out.println("Ошибка: растение не добавлено! ");
         } else {
-            this.plant.carePlant();
+            this.plant.care();
         }
     }
 }

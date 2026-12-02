@@ -1,20 +1,13 @@
 package me.nobugs.lesson.homeWork5.task8.museum;
 
-public class Manuscript extends Exhibit {
-
+public class Manuscript extends Exhibit implements HumidityControlled {
     @Override
-    public void describe() {
-        System.out.println("Описание: Древний текст");
+    void showCharacteristic() {
+        System.out.println("Лог: манускрипт требует контролируемой влажности");
     }
 
     @Override
-    public void preserve() {
-        System.out.println("Обстановка: Требует контролируемую влажность");
-    }
-
-    @Override
-    public String toString(){
-        return getClass().getSimpleName();
+    public void Humidity() {
+        System.out.println("Лог: регулируем влажность");
     }
 }
-

@@ -10,17 +10,15 @@ public class FourthTask {
         int number = scanner.nextInt();
 
         checkParity(number);
-
         scanner.close();
-
 
     }
 
     public static void checkParity(int number) {
         if (number % 2 == 0) {
-            System.out.println("Четное");
+            System.out.print("Число четное.");
         } else {
-            System.out.println("Нечетное");
+            System.out.print("Число нечетное.");
         }
     }
 }

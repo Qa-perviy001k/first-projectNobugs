@@ -1,29 +1,27 @@
 package me.nobugs.lesson.homeWork2.task5.fifthTaskPoint;
 
 public class Point {
-    private double x;
-    private double y;
+    double x;
+    double y;
 
-    public Point(double someX, double someY) {
+    Point(double someX, double someY) {
         this.x = someX;
         this.y = someY;
     }
 
-    public double getX() {
+    double getX() {
         return this.x;
     }
 
-    public void setX(double newX) {
-        if (newX < 0){
-            System.out.println("Значение не может быть отрицательным!");
-        }
+    double getY() {
+        return this.y;
+    }
+
+    void setX(double newX) {
         this.x = newX;
     }
 
-    public void print(){
-        System.out.println("Координаты города Москвы: " + this.x + ", " + this.y);
-
-
+    void print() {
+        System.out.println("Координаты х: " + this.x);
     }
-
 }

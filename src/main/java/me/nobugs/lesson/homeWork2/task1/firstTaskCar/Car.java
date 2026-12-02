@@ -1,32 +1,31 @@
 package me.nobugs.lesson.homeWork2.task1.firstTaskCar;
 
 public class Car {
-    private int year;
-    private String brand;
+    String brand;
+    int year;
 
-    public Car(int someYear, String someBrand) {
-
-        this.year = someYear;
+    Car(String someBrand, int someYear) {
         this.brand = someBrand;
+        this.year = someYear;
     }
 
-    public void print() {
-        System.out.println("Модель автомобиля: " + this.brand + ", год выпуска: " + this.year);
-    }
-
-    public int getYear() {
-        return this.year;
-    }
-
-    public String getBrand() {
+    String getBrand() {
         return this.brand;
     }
 
-    public void setYear(int newYear) {
+    int getYear() {
+        return this.year;
+    }
+
+    void setBrand(String newBrand) {
+        this.brand = newBrand;
+    }
+
+    void setYear(int newYear) {
         this.year = newYear;
     }
 
-    public void setBrand(String newBrand){
-        this.brand = newBrand;
+    void print() {
+        System.out.println("Марка авто: " + this.brand + "\nГод выпуска: " + this.year);
     }
 }

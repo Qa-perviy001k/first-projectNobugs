@@ -1,46 +1,41 @@
 package me.nobugs.lesson.homeWork2.task4.fourthTaskBankAccount;
 
 public class BankAccount {
-    private String owner;
-    private double balance;
+    String owner;
+    double balance;
 
-    public BankAccount(String someOwner, double someBalance) {
-        this.owner = someOwner;
-        this.balance = someBalance;
+    BankAccount(String newOwner,double newBalance) {
+        this.owner = newOwner;
+        this.balance = newBalance;
     }
 
-    public String getOwner() {
+    String getOwner() {
         return this.owner;
     }
 
-    public double getBalance() {
+    double getBalance() {
         return this.balance;
     }
 
-    public void setOwner(String newOwner) {
+    void setOwner(String newOwner) {
         this.owner = newOwner;
     }
 
-    public void deposit(double amount) {
-        if (amount < 0) {
-            System.out.println("Нельзя внести отрицательную сумму!");
-        } else {
-            this.balance = this.balance + amount;
-        }
+    void setBalance(double newBalance) {
+        this.balance = newBalance;
     }
 
-    public void withdraw(double amount) {
-        if (amount <= 0) {
-            System.out.println("Нельзя снять отрицательную сумму, или 0!");;
-        }
-        if (amount > balance) {
-            System.out.println("Недостаточно средств!");
-        } else {
-            this.balance = this.balance - amount;
-        }
+    public double deposit(double amount) {
+        balance += amount;
+        return balance;
     }
 
-        public void printBalance () {
-            System.out.println("Владелец : " + this.owner + " \nТекущий баланс: " + this.balance);
+    public double withdraw(double amount) {
+        balance -= amount;
+        return balance;
+    }
+        void printBalance() {
+            System.out.println("Баланс счета: " + balance);
         }
+
     }

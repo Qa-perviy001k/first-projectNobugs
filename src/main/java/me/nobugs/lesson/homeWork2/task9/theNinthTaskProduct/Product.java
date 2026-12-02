@@ -1,36 +1,31 @@
 package me.nobugs.lesson.homeWork2.task9.theNinthTaskProduct;
 
 public class Product {
-    private String name;
-    private double price;
+    String name;
+    double price;
 
-    public Product(String someName, double somePrice){
+    Product(String someName, double somePrice) {
         this.name = someName;
         this.price = somePrice;
     }
 
-    public String getName(){
+    String getName() {
         return this.name;
     }
 
-    public double getPrice(){
+    double getPrice() {
         return this.price;
     }
 
-    public void setPrice(double newPrice){
+    void setPrice(double newPrice) {
         this.price = newPrice;
     }
 
-    public void printInfo(){
-        System.out.println("Товар: " + this.name + "\nЦена: " + this.price + ".руб");
+    public double applyDiscount(int discount) {
+        return price = price - (price * discount / 100);
     }
 
-    public void applyDiscount(double discount){
-        if (discount <= 0){
-            System.out.println("Скидка не может быть отрицательной или равна 0!");
-        }else if (discount > 50){
-            System.out.println("Скидка не может быть более 50%");
-        }
-        this.price = this.price - (this.price * discount / 100) ;
+    void printIfo() {
+        System.out.println("Название товара: " + this.name + "\nЦена: " + this.price);
     }
 }
