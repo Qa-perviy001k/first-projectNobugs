@@ -1,6 +1,6 @@
 package me.nobugs.lesson.homeWork7.tasksGenerics.task1;
 
-public class main {
+public class Main {
     public static void main(String[] args) {
         Box<String> box = new Box<>();
         box.setValue("Привет");

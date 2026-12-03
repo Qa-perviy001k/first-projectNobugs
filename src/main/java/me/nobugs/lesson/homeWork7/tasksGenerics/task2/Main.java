@@ -1,6 +1,6 @@
 package me.nobugs.lesson.homeWork7.tasksGenerics.task2;
 
-public class main {
+public class Main {
     public static void main(String[] args) {
         Integer[] numbers = {1, 2, 3};
         String [] words = {"a","b","c"};

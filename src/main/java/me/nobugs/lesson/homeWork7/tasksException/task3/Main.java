@@ -1,9 +1,13 @@
 package me.nobugs.lesson.homeWork7.tasksException.task3;
 
-public class main {
+public class Main {
     public static void main(String[] args) {
         try {
             checkAge(-5);
+        } catch (InvalidAgeException e) {
+            System.out.println(e.getMessage());
+        }
+        try {
             checkAge(200);
         } catch (InvalidAgeException e) {
             System.out.println(e.getMessage());
