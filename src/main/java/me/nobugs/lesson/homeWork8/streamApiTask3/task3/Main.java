@@ -1,4 +1,4 @@
-package me.nobugs.lesson.homeWork8.StreamApiTask3.task3;
+package me.nobugs.lesson.homeWork8.streamApiTask3.task3;
 
 import java.util.List;
 

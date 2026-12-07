@@ -1,4 +1,4 @@
-package me.nobugs.lesson.homeWork8.StreamApiTask2.task2;
+package me.nobugs.lesson.homeWork8.streamApiTask2.task2;
 
 import java.util.List;
 import java.util.stream.Collectors;

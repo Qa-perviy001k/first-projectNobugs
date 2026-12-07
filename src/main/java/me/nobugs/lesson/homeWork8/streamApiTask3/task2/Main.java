@@ -1,4 +1,4 @@
-package me.nobugs.lesson.homeWork8.StreamApiTask3.task1;
+package me.nobugs.lesson.homeWork8.streamApiTask3.task2;
 
 import java.util.List;
 
@@ -6,9 +6,9 @@ public class Main {
     public static void main(String[] args) {
         List<Integer> numbers = List.of(7, 42, -3, 15, 0);
 
-        int max = numbers.stream()
-                .max(Integer::compare)
+        int min = numbers.stream()
+                .min(Integer::compare)
                 .orElseThrow();
-        System.out.println(max);
+        System.out.println(min);
     }
 }
