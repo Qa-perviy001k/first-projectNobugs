@@ -2,7 +2,7 @@ package me.nobugs.lesson.homeWork9.task4;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
-        Counter counter = new Counter();
+        AtomicCounter counter = new AtomicCounter();
 
         Runnable task = () -> {
             for (int i = 0; i < 1000; i++) {
