@@ -26,8 +26,6 @@ public class MethodsTest {
         assertFalse(methods.isEven(number));
     }
 
-
-
     @ParameterizedTest
     @CsvSource({
             "hello, 2",
@@ -46,7 +44,6 @@ public class MethodsTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> methods.countVowels(null));
         assertEquals("Input cannot be null", e.getMessage());
     }
-
 
     @ParameterizedTest
     @CsvSource({
@@ -195,7 +192,4 @@ public class MethodsTest {
     void isValidPhoneNumberRejectsIncorrectNumbers(String phone) {
         assertFalse(methods.isValidPhoneNumber(phone));
     }
-
-
 }
-
