@@ -1,0 +1,7 @@
+package me.nobugs.lesson.homeWork12.complex_tasks1;
+
+public class Student extends Entity {
+    public Student(String name, int age, boolean isActive) {
+        super(name, age, isActive);
+    }
+}

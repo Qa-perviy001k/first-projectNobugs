@@ -146,7 +146,7 @@ public class MethodsTest {
 
     @Test
     void findSecondMaxTrowsInSingleElement() {
-        assertThrows(IllegalArgumentException.class, () -> methods.findSecondMax(new int[]{5}));
+        assertThrows(NoSuchElementException.class, () -> methods.findSecondMax(new int[]{5}));
     }
 
     @Test
