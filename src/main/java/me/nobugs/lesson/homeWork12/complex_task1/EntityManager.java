@@ -1,4 +1,4 @@
-package me.nobugs.lesson.homeWork12.complex_tasks1;
+package me.nobugs.lesson.homeWork12.complex_task1;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;

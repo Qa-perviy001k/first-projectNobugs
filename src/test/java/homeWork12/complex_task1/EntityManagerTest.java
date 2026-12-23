@@ -1,8 +1,7 @@
-package complex_tasks1;
+package homeWork12.complex_task1;
 
-import me.nobugs.lesson.homeWork12.complex_tasks1.Entity;
-import me.nobugs.lesson.homeWork12.complex_tasks1.EntityManager;
-import me.nobugs.lesson.homeWork12.complex_tasks1.Student;
+import me.nobugs.lesson.homeWork12.complex_task1.EntityManager;
+import me.nobugs.lesson.homeWork12.complex_task1.Student;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
