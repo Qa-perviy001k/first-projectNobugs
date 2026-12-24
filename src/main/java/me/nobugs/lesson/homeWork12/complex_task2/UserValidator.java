@@ -2,7 +2,7 @@ package me.nobugs.lesson.homeWork12.complex_task2;
 
 import java.util.regex.Pattern;
 
-public class UserValidator  {
+public class UserValidator {
     public static boolean validationEnabled = true;
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$");
 
@@ -10,14 +10,28 @@ public class UserValidator  {
         if (!validationEnabled) {
             return;
         }
-        if (user.getName() == null || user.getName().isEmpty() || !Character.isUpperCase(user.getName().charAt(0))) {
-            throw new InvalidUserException("Invalid name: " + user.getName());
+    }
+
+    public void checkName(String name) throws InvalidUserException {
+        if (name == null || name.isEmpty() || !Character.isUpperCase(name.charAt(0))) {
+            throw new InvalidUserException("Invalid name: " + name);
         }
-        if (user.getAge() == 0 || user.getAge() < 18 || user.getAge() > 100) {
-            throw new InvalidUserException("Invalid age: " + user.getAge());
-        }
-        if (user.getEmail() == null || !EMAIL_PATTERN.matcher(user.getEmail()).matches()) {
-            throw new InvalidUserException("Invalid email: " + user.getEmail());
+
+    }
+
+    private void checkAge(int age) throws InvalidUserException {
+        if (age < 18 || age > 100) {
+            throw new InvalidUserException("Invalid age: " + age);
         }
     }
+
+    public void checkEmail(String email) throws InvalidUserException {
+        if (email == null || !EMAIL_PATTERN.matcher(email).matches()) {
+            throw new InvalidUserException("Invalid email: " + email);
+        }
     }
+
+
+
+
+}

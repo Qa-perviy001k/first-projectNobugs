@@ -10,9 +10,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MovieServiceTest {
-    private MovieService service = new MovieService();
-    private Movie matrix = new Movie("Matrix");
-    private Movie avatar = new Movie("Avatar");
+    private final MovieService service = new MovieService();
+    private final Movie matrix = new Movie("Matrix");
+    private final Movie avatar = new Movie("Avatar");
 
     @Test
     void averageRating() {
@@ -40,5 +40,15 @@ public class MovieServiceTest {
         service.addRating(avatar, new Rating<>(6));
         service.addRating(matrix, new Rating<>(9));
         assertEquals(List.of(matrix,avatar), service.getMoviesSortedByRating());
+    }
+
+    @Test
+    void nanRatingThrows() {
+        assertThrows(IllegalArgumentException.class, () -> service.addRating(matrix, new Rating<>(Double.NaN)));
+    }
+
+    @Test
+    void averageWithoutRatingsThrows() {
+        assertThrows(IllegalArgumentException.class, () -> service.getAverage(new Movie("Unknown")));
     }
 }

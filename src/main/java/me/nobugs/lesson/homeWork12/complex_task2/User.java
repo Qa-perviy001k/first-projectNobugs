@@ -1,9 +1,9 @@
 package me.nobugs.lesson.homeWork12.complex_task2;
 
 public class User {
-    private String name;
-    private int age;
-    private String email;
+    private final String name;
+    private final int age;
+    private final String email;
 
     public User(String name, int age, String email) {
         this.name = name;
@@ -23,16 +23,5 @@ public class User {
         return email;
     }
 
-    public void setName(String newName) {
-        this.name = newName;
-    }
-
-    public void setAge(int newAge) {
-        this.age = newAge;
-    }
-
-    public void setEmail(String newEmail) {
-        this.email = newEmail;
-    }
-
 }
+

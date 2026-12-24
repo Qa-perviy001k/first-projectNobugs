@@ -1,11 +1,15 @@
 package homeWork12.complex_task1;
 
+import me.nobugs.lesson.homeWork12.complex_task1.Entity;
 import me.nobugs.lesson.homeWork12.complex_task1.EntityManager;
 import me.nobugs.lesson.homeWork12.complex_task1.Student;
+import me.nobugs.lesson.homeWork12.complex_task2.User;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Тейст кейсы
@@ -19,38 +23,83 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class EntityManagerTest {
+
+    private EntityManager<Entity> manager;
+    private Entity anna;
+
+    @BeforeEach
+    void SetUP() {
+        manager = new EntityManager<>();
+        anna = new Entity("Anna", 25, true) {
+        };
+        manager.add(anna);
+        manager.add(new Entity("Oleg", 40, false) {
+        });
+        manager.add(new Entity("Ivan", 18, true) {
+        });
+    }
+
     @Test
-    public void addEntityTest() {
-        EntityManager<Student> manager = new EntityManager<>();
+    public void addAddsAllEntities() {
+        assertEquals(3, manager.getAll().size());
+        assertTrue(manager.getAll().contains(anna));
+    }
 
-        int initialSize = manager.getAll().size();
+    @Test
+    void removeDeletesEntity() {
+        assertTrue(manager.remove(anna));
+        assertEquals(2, manager.getAll().size());
+        assertFalse(manager.getAll().contains(anna));
+    }
 
-        Student expectedStudent = new Student("Коля",17,true);
-        Student expectedStudentNewObject = new Student("Коля",17,true);
+    @Test
+    void secondRemoveReturnsFalse() {
+        manager.remove(anna);
+        assertFalse(manager.remove(anna));
+    }
 
-        manager.add(expectedStudent);
+    @Test
+    void getAllReturnsCopyThatCannotBeChanged() {
+        List<Entity> copy = manager.getAll();
+        assertThrows(UnsupportedOperationException.class, () -> copy.add(anna));
+    }
 
-        // добавить элемент
-        // ожидание: он содержится в финальном списке
-        // ожидание: то, что было добавлено, равно тому что мы передали
-        // ожидание: добавлен 1 элемент
+    @Test
+    void copyDoesNotChangeAfterManagerChanges() {
+        List<Entity> copy = manager.getAll();
+        manager.add(new Entity("Petr", 30, true) {
+        });
+        assertEquals(3, copy.size());
+    }
 
-        // ожидание 1
-        assertTrue(manager.getAll().contains(expectedStudent));
+    @Test
+    void filterByNameIgnoreCase() {
+        assertEquals(1, manager.filterByName("Anna").size());
+        assertEquals(1, manager.filterByName("anna").size());
+        assertEquals(1, manager.filterByName("ANNA").size());
+    }
 
-        // ожидание 2
-        Student actualStudent = manager.getAll().getFirst();
+    @Test
+    void filterByActiveWorksForTrueAndFalse() {
+        assertEquals(2, manager.filterByActive(true).size());
+        assertEquals(1, manager.filterByActive(false).size());
+    }
 
-        // сравнение как обьект
-       // assertEquals(expectedStudentNewObject, actualStudent);
-
-        // сравнить по полям
-        assertEquals(expectedStudent.getAge(), actualStudent.getAge());
-        assertEquals(expectedStudent.getName(), actualStudent.getName());
-        assertEquals(expectedStudent.isActive(), actualStudent.isActive());
-
-        // ожидание 3:
-        assertEquals(initialSize + 1, manager.getAll().size());
-
+    @Test
+    void addIsThreadSafe() throws InterruptedException {
+        EntityManager<Entity> shared = new EntityManager<>();
+        Runnable work = () -> {
+            for (int i = 0; i < 1000; i++) {
+                shared.add(new Entity("U" + i, 20, true) {
+                });
+            }
+        };
+        Thread first = new Thread(work);
+        Thread second = new Thread(work);
+        first.start();
+        second.start();
+        first.join();
+        second.join();
+        assertEquals(2000, shared.getAll().size());
     }
 }

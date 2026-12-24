@@ -1,9 +1,9 @@
 package me.nobugs.lesson.homeWork12.complex_task5;
 
 public class Product {
-    private String name;
-    private double price;
-    private String category;
+    private final String name;
+    private final double price;
+    private final String category;
 
     public Product(String name, double price, String category) {
         this.name = name;

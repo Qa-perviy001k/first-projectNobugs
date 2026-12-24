@@ -3,12 +3,12 @@ package me.nobugs.lesson.homeWork12.complex_task6;
 import java.time.LocalDate;
 
 public class Task<T> {
-    private T id;
-    private String status;
-    private int priority;
-    private LocalDate date;
+    private final T id;
+    private final Status status;
+    private final Priority priority;
+    private final LocalDate date;
 
-    public Task(T id, String status, int priority, LocalDate date) {
+    public Task(T id, Status status, Priority priority, LocalDate date) {
         this.id = id;
         this.status = status;
         this.priority = priority;
@@ -19,11 +19,11 @@ public class Task<T> {
         return id;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public int getPriority() {
+    public Priority getPriority() {
         return priority;
     }
 

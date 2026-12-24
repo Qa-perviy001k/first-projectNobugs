@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class UserValidatorTest {
-    private UserValidator validator = new UserValidator();
+    private final UserValidator validator = new UserValidator();
 
     @AfterEach
     void turnValidationBackOn() {
@@ -36,8 +36,19 @@ public class UserValidatorTest {
     void ageBorders() {
         assertDoesNotThrow(() -> validator.validate(new User("Anna", 18, "anna@mail.ru")));
         assertDoesNotThrow(() -> validator.validate(new User("Anna", 100, "anna@mail.ru")));
+
         assertThrows(InvalidUserException.class, ()-> validator.validate(new User("Anna", 101,"anna@mail.ru")));
+        assertThrows(InvalidUserException.class, ()-> validator.validate(new User("Anna", 17,"anna@mail.ru")));
+        assertThrows(InvalidUserException.class, ()-> validator.validate(new User("Anna", 0,"anna@mail.ru")));
+        assertThrows(InvalidUserException.class, ()-> validator.validate(new User("Anna", -5,"anna@mail.ru")));
     }
+
+    @Test
+    void shouldThrowWhenNameOrEmailIsNull() {
+        assertThrows(InvalidUserException.class, ()-> validator.validate(new User(null, 25, "anna@mail.ru")));
+        assertThrows(InvalidUserException.class, ()-> validator.validate(new User("Anna", 25, null)));
+    }
+
 
     @Test
     void badEmailFails() {

@@ -1,7 +1,7 @@
 package me.nobugs.lesson.homeWork12.complex_task4;
 
 public class Rating<T extends Number> {
-    private T value;
+    private final T value;
 
     public Rating(T value) {
         this.value = value;

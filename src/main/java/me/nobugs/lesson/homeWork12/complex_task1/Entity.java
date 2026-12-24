@@ -1,9 +1,9 @@
 package me.nobugs.lesson.homeWork12.complex_task1;
 
 public abstract class Entity {
-    private String name;
-    private int age;
-    private boolean isActive;
+    private final String name;
+    private final int age;
+    private final boolean isActive;
 
     public Entity(String name, int age, boolean isActive) {
         this.name = name;
@@ -23,15 +23,4 @@ public abstract class Entity {
         return isActive;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setActive(boolean active) {
-        isActive = active;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
 }

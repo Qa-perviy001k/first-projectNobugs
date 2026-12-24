@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GradeService <T extends Number> {
-    private List<StudentGrade<T>> grades = new ArrayList<>();
+    private final List<StudentGrade<T>> grades = new ArrayList<>();
 
     public synchronized void addGrade(StudentGrade<T> grade) throws InvalidGradeException {
         if (grade.getGrade().doubleValue() < 0) {
@@ -18,6 +18,6 @@ public class GradeService <T extends Number> {
                 .filter(grade -> grade.getSubject().equals(subject))
                 .mapToDouble(grade -> grade.getGrade().doubleValue())
                 .average()
-                .orElse(0);
+                .orElseThrow(() -> new IllegalArgumentException("No grades for subject: " + subject));
     }
 }

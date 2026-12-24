@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Map;
 
 public class InventoryService {
-    private Map<String, List<Product>> products = new HashMap<>();
+    private final Map<String, List<Product>> products = new HashMap<>();
     private boolean isInventoryOpen = true;
 
-    public void setInventoryOpen(boolean open) {
+    public synchronized void setInventoryOpen(boolean open) {
         isInventoryOpen = open;
     }
 
@@ -17,10 +17,7 @@ public class InventoryService {
         if (!isInventoryOpen) {
             return;
         }
-        if (!products.containsKey(product.getCategory())) {
-            products.put(product.getCategory(), new ArrayList<>());
-        }
-        products.get(product.getCategory()).add(product);
+        products.computeIfAbsent(product.getCategory(), c -> new ArrayList<>()).add(product);
     }
 
     public synchronized Product getProduct(String category) throws OutOfStockException {
@@ -32,9 +29,7 @@ public class InventoryService {
     }
 
     public synchronized List<Product> getByCategory(String category) {
-        return products.values().stream()
-                .flatMap(list -> list.stream())
-                .filter(product -> product.getCategory().equals(category))
+        return products.getOrDefault(category, List.of()).stream()
                 .toList();
     }
 

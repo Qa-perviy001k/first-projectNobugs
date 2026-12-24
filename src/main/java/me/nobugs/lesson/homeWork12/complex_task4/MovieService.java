@@ -6,12 +6,12 @@ import java.util.List;
 import java.util.Map;
 
 public class MovieService {
-    private Map<Movie, List<Rating<?>>> ratings = new HashMap<>();
+    private final Map<Movie, List<Rating<?>>> ratings = new HashMap<>();
 
     public synchronized void addRating(Movie movie, Rating<?> rating) {
         double value = rating.getValue().doubleValue();
-        if (value < 1 || value > 10) {
-            throw new IllegalArgumentException("Rating must be from 1 to 8: " + value);
+        if (Double.isNaN(value) || value < 1 || value > 10) {
+            throw new IllegalArgumentException("Rating must be from 1 to 10: " + value);
         }
         if (!ratings.containsKey(movie)) {
             ratings.put(movie, new ArrayList<>());
@@ -20,10 +20,10 @@ public class MovieService {
     }
 
     public synchronized double getAverage(Movie movie) {
-        return ratings.getOrDefault(movie, new ArrayList<>()).stream()
+        return ratings.getOrDefault(movie, List.of()).stream()
                 .mapToDouble(rating -> rating.getValue().doubleValue())
                 .average()
-                .orElse(0);
+                .orElseThrow(() -> new IllegalArgumentException("No ratings for movie: " + movie.getTitle()));
     }
 
     public synchronized List<Movie> getMoviesSortedByRating() {

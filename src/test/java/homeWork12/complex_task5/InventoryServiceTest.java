@@ -45,8 +45,19 @@ public class InventoryServiceTest {
     }
 
     @Test
-    void filterByPriceIncludesBorders() {
-        assertEquals(1, inventory.filterByPrice(90,100).size());
+    void filterByPriceIncludesLowerBorders() {
+        assertEquals(1, inventory.filterByPrice(90, 100).size());
     }
 
+    @Test
+    void filterByPriceIncludesUpperBorder() {
+        assertEquals(1, inventory.filterByPrice(50, 90).size());
+    }
+
+    @Test
+    void filterByPriceExcludesOutside() {
+        assertTrue(inventory.filterByPrice(91, 100).isEmpty());
+    }
 }
+
+
