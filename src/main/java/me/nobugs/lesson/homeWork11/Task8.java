@@ -1,6 +1,5 @@
 package me.nobugs.lesson.homeWork11;
 
-
 public class Task8 {
     private static final double EPSILON = 1e-9;
 
