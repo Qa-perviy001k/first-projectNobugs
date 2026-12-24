@@ -1,5 +1,4 @@
 package me.nobugs.lesson.homeWork12.complex_task4;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -31,5 +30,4 @@ public class MovieService {
                 .sorted((a, b) -> Double.compare(getAverage(b), getAverage(a)))
                 .toList();
     }
-
 }

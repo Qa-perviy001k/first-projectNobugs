@@ -1,5 +1,4 @@
 package me.nobugs.lesson.homeWork12.complex_task1;
-
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
@@ -36,6 +35,4 @@ public class EntityManager<T extends Entity> {
                 .filter(entity -> entity.isActive() == isActive)
                 .collect(Collectors.toList());
     }
-
-
 }

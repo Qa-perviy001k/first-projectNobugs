@@ -1,5 +1,4 @@
 package me.nobugs.lesson.homeWork12.complex_task2;
-
 import java.util.regex.Pattern;
 
 public class UserValidator {
@@ -10,6 +9,9 @@ public class UserValidator {
         if (!validationEnabled) {
             return;
         }
+        checkName(user.getName());
+        checkAge(user.getAge());
+        checkEmail(user.getEmail());
     }
 
     public void checkName(String name) throws InvalidUserException {
@@ -30,8 +32,4 @@ public class UserValidator {
             throw new InvalidUserException("Invalid email: " + email);
         }
     }
-
-
-
-
 }
